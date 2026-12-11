@@ -1,0 +1,26 @@
+
+{% extends 'items/base.html' %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2>{{ heading }}</h2>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Save Report
+        </button>
+
+        <a href="{% url 'home' %}">Cancel</a>
+
+    </form>
+
+</div>
+
+{% endblock %}

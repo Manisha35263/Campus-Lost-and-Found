@@ -1,0 +1,30 @@
+
+{% extends 'items/base.html' %}
+
+{% block content %}
+
+<div class="item-card detail-card">
+
+    <span class="tag">{{ item.item_type }}</span>
+
+    <h2>{{ item.item_name }}</h2>
+
+    <p>{{ item.description }}</p>
+
+    <p><strong>Category:</strong> {{ item.category }}</p>
+
+    <p><strong>Location:</strong> {{ item.location }}</p>
+
+    <p><strong>Status:</strong> {{ item.status }}</p>
+
+    <p><strong>Reported by:</strong> {{ item.user.username }}</p>
+
+    <p><strong>Date reported:</strong>
+        {{ item.date_reported|date:"d M Y" }}
+    </p>
+
+    <a href="{% url 'home' %}" class="btn">Back to Home</a>
+
+</div>
+
+{% endblock %}
